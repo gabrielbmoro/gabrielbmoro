@@ -22,18 +22,28 @@ class ExperienceSection extends StatelessComponent {
           title: experience.heading,
           lede: experience.lede,
         ),
-        ol(classes: 'roles', [
-          for (final role in experience.roles)
-            li(classes: 'role', [
-              p(classes: 'role-period', [.text(role.period)]),
-              div(classes: 'role-main', [
-                p(classes: 'role-company', [.text(role.company)]),
-                h3([.text(role.title)]),
-                ul(classes: 'bullet-list', [
-                  for (final bullet in role.bullets) li([.text(bullet)]),
+        // The content lists roles newest first, so the first entry is the
+        // current role and gets the filled timeline node.
+        ol(classes: 'timeline', [
+          for (var index = 0; index < experience.roles.length; index++)
+            li(
+              classes: index == 0 ? 'timeline-entry timeline-entry--current' : 'timeline-entry',
+              [
+                span(
+                  classes: 'timeline-node',
+                  attributes: const {'aria-hidden': 'true'},
+                  [],
+                ),
+                div(classes: 'timeline-body', [
+                  p(classes: 'timeline-period', [.text(experience.roles[index].period)]),
+                  p(classes: 'timeline-company', [.text(experience.roles[index].company)]),
+                  h3(classes: 'timeline-title', [.text(experience.roles[index].title)]),
+                  ul(classes: 'bullet-list', [
+                    for (final bullet in experience.roles[index].bullets) li([.text(bullet)]),
+                  ]),
                 ]),
-              ]),
-            ]),
+              ],
+            ),
         ]),
         p(classes: 'section-foot', [
           TextLink(experience.linkLabel, href: page.content.links.linkedInUrl),

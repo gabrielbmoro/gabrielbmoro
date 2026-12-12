@@ -204,6 +204,14 @@ YouTube playlist; a feed outage only logs a warning and publishes an empty list.
   spacing. Font sizes are expressed in `rem` on top of a `106.25%` root (17px), so legibility
   is tuned in one place instead of dozens of pixel values.
   Avoid adding a UI framework or a JavaScript dependency for presentation.
+- The Experience page renders the roles as a quiet CSS-only timeline: a hairline rail in the
+  gutter, one node per role and the role text in the same single column (the rail is decoration,
+  not a second content column). The rail, node and body reveal on scroll through CSS
+  `animation-timeline: view()`, applied only inside
+  `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`;
+  without that support, or with reduced motion, the timeline is fully visible and static. The
+  newest role is the first entry and keeps the filled "current" node. Never add JavaScript or an
+  IntersectionObserver for this; keep the base styles visible and the motion in that guarded block.
 - `README.md` and `README_ptBr.md` must stay in sync (see `README.md` conventions):
   the user is **Moro** / **gabrielbmoro**.
 
