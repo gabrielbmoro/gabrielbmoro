@@ -19,7 +19,7 @@ Jekyll is gone. Do not reintroduce `_config.yml`, `remote_theme`, or GitHub Page
 - Static mode: `jaspr build` pre-renders every declared page to HTML.
 - `get_it` wires the three independent data sources (JSON content, Medium articles and the
   curated YouTube playlist) and the repository that composes them at startup.
-- Plain CSS in `web/site.css`, self-hosted Inter + Montaga in `web/fonts/`.
+- Plain CSS in `web/site.css`, self-hosted Inter + Montserrat in `web/fonts/`.
 - No client-side JavaScript is shipped: the site is entirely pre-rendered, the article/video
   switch is CSS-only (`:has()` + radio inputs), the article carousels scroll with CSS snap, and
   video playback uses third-party YouTube iframes rather than site JavaScript.
@@ -57,7 +57,7 @@ test/                           # feed parsers, content source and repository co
 web/
   site.css                      # design system and responsive rules
   fonts/                        # self-hosted woff2 files + attribution
-  assets/                       # optimized avatar, about talk photo, icons and masthead cover
+  assets/                       # optimized Open Graph avatar, talk photo, brand mark and icons
   artigos/, en/articles/        # static meta-refresh redirects for the old content routes
   favicon.svg, robots.txt
 ```
@@ -188,18 +188,20 @@ YouTube playlist; a feed outage only logs a warning and publishes an empty list.
   `page.content`, using `page.assetPrefix` for images. Pages are discovered through
   `SiteContentRepository.pages`, so the router and the `hreflang` alternates follow the
   repository.
-- The masthead is the site identity: the avatar emblem, `siteTitle` (the wordmark) and
-  `tagline` are top-level fields in each JSON asset, followed by a tab bar built from the pages
-  that carry a `navLabel`, plus the locale switch. The current tab links to its own
-  page and carries `aria-current="page"`.
+- The masthead is the site identity: a compact brand lockup with the bugdroid-with-cuia mark,
+  `siteTitle` (the wordmark) and `tagline`, followed by a tab bar built from the pages that carry a
+  `navLabel`, plus the locale switch. On wide screens the lockup sits on the left and the tabs on
+  the right; at 1000 px and below the tabs move to a second row, wrapping on narrow phones so the
+  locale switch stays visible. The current tab links to its own page and carries `aria-current="page"`.
 - Each page is a single column, with two exceptions: the About intro grid places the talk photo
   beside the running text on wide screens and stacks it above the text under 900 px, and the
   video grid uses two columns above 760 px. The article carousels scroll horizontally inside
   their column. Sections, projects, channels, toolkit rows and the footer stack vertically; do
   not reintroduce other side-by-side column layouts.
-- Keep the design quiet: deep forest canvas, sage ink, green accent, Montaga display + Inter body.
-  Montaga ships a single 400 weight, so headings express hierarchy through size and spacing, never
-  synthetic bold. Font sizes are expressed in `rem` on top of a `106.25%` root (17px), so legibility
+- Keep the design quiet: near-black forest canvas, sage ink, green accent, Montserrat display/UI +
+  Inter body. Montserrat is a variable font (400–700) and the self-hosted stand-in for a Gotham-style
+  geometric face; headings use 600 and the wordmark 700, with hierarchy expressed through size and
+  spacing. Font sizes are expressed in `rem` on top of a `106.25%` root (17px), so legibility
   is tuned in one place instead of dozens of pixel values.
   Avoid adding a UI framework or a JavaScript dependency for presentation.
 - `README.md` and `README_ptBr.md` must stay in sync (see `README.md` conventions):
@@ -207,18 +209,15 @@ YouTube playlist; a feed outage only logs a warning and publishes an empty list.
 
 ## Assets
 
-- `web/assets/avatar-400.jpg` and `avatar-800.jpg` are tight crops of
-  `assets/img/avatar.png`; regenerate both if the photo changes. Keep the 800px file under
-  ~100 KB and the 400px under ~30 KB. `avatar-800.jpg` is also the masthead emblem
-  (`.masthead-mark`, a circular photo above the wordmark) and the Open
-  Graph / JSON-LD image.
+- `web/assets/avatar-800.jpg` is a tight crop of `assets/img/avatar.png`, kept under ~100 KB and
+  used as the Open Graph / JSON-LD image. The 400 px crop was removed with the old masthead;
+  regenerate it only if a smaller inline avatar returns.
+- `web/assets/brand-mark.svg` is the header's brand mark: the bugdroid-with-cuia emblem from
+  `favicon.svg` without the rounded-square background, recoloured to the site accent. It appears
+  once in the compact masthead beside the wordmark; it is not a repeated banner stamp.
 - `web/assets/talk-800.jpg` (800×1200) and `talk-400.jpg` (400×600) are the About photo,
   downscaled from `assets/img/talk.jpg` at the source 2:3 ratio (progressive JPEG, target under
   ~150 KB and ~45 KB). The About section pairs them with `about.portraitAlt`.
-- `web/assets/masthead-cover.jpg` is the decorative masthead banner (1376×768, progressive JPEG,
-  target under ~150 KB). It is a deep-forest pattern of the bugdroid-with-cuia mark; it is
-  referenced by the top-level `coverImage` field in both JSON assets, using a path relative to the
-  site root; `null` falls back to the CSS-only cover.
 - Article covers are not stored in the repository: the Medium data source extracts the first
   usable image and rewrites Medium CDN URLs to
   `https://miro.medium.com/v2/resize:fit:480/format:webp/<asset>`. `Article.thumbnail` is that
@@ -228,7 +227,8 @@ YouTube playlist; a feed outage only logs a warning and publishes an empty list.
   absolute HTTPS URL used as the player poster, so there are no local video thumbnails to curate.
 - `web/favicon.svg`, `web/favicon.ico`, and `web/assets/apple-touch-icon.png` share a tab-first
   bugdroid-with-cuia emblem on a forest rounded-square. The SVG is the source and is drawn for
-  16 px legibility, not as a miniature of the masthead-cover mark; the ICO carries 16/32/48 px renders,
+  16 px legibility, not as a miniature of the header brand mark; the ICO carries 16/32/48 px renders,
   and the touch icon is a full-bleed 180 px square. The icon links in `seo_head.dart` carry a
   `?v=` cache-buster — bump `_faviconVersion` whenever the artwork changes.
-- Font licenses: SIL OFL 1.1; see `web/fonts/ATTRIBUTION.txt` and `web/fonts/OFL.txt`.
+- Font licenses: Inter and Montserrat are SIL OFL 1.1; see `web/fonts/ATTRIBUTION.txt` and
+  `web/fonts/OFL.txt`.

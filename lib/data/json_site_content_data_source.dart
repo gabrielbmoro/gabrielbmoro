@@ -177,7 +177,6 @@ final class JsonSiteContentDataSource {
       ogImageAlt: _string(json, 'ogImageAlt', path),
       siteTitle: _string(json, 'siteTitle', path),
       tagline: _string(json, 'tagline', path),
-      coverImage: _optionalString(json, 'coverImage', path),
       homeLabel: _string(json, 'homeLabel', path),
       navAriaLabel: _string(json, 'navAriaLabel', path),
       socialAriaLabel: _string(json, 'socialAriaLabel', path),

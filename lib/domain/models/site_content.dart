@@ -616,7 +616,6 @@ class SiteContent {
     required this.ogImageAlt,
     required this.siteTitle,
     required this.tagline,
-    required this.coverImage,
     required this.homeLabel,
     required this.navAriaLabel,
     required this.socialAriaLabel,
@@ -653,9 +652,6 @@ class SiteContent {
   /// Short phrase rendered under [siteTitle].
   final String tagline;
 
-  /// Decorative cover image path relative to the site root, without the
-  /// page's `assetPrefix`. Null falls back to the CSS-only cover.
-  final String? coverImage;
   final String homeLabel;
   final String navAriaLabel;
   final String socialAriaLabel;
@@ -684,7 +680,6 @@ class SiteContent {
     ogImageAlt: ogImageAlt,
     siteTitle: siteTitle,
     tagline: tagline,
-    coverImage: coverImage,
     homeLabel: homeLabel,
     navAriaLabel: navAriaLabel,
     socialAriaLabel: socialAriaLabel,
