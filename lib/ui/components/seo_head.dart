@@ -50,15 +50,9 @@ class SeoHead extends StatelessComponent {
         ),
         link(
           rel: 'preload',
-          href: '${page.assetPrefix}fonts/montaga-latin.woff2',
+          href: '${page.assetPrefix}fonts/montserrat-latin.woff2',
           attributes: const {'as': 'font', 'type': 'font/woff2', 'crossorigin': 'anonymous'},
         ),
-        if (content.coverImage case final cover?)
-          link(
-            rel: 'preload',
-            href: '${page.assetPrefix}$cover',
-            attributes: const {'as': 'image', 'fetchpriority': 'high'},
-          ),
         link(rel: 'canonical', href: page.canonicalUrl),
         for (final alternate in page.alternates)
           link(rel: 'alternate', href: alternate.url, attributes: {'hreflang': alternate.hrefLang}),

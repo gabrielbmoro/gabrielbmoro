@@ -59,7 +59,7 @@ Future<void> main() async {
       // No <base> element: every asset and link is page-relative.
       base: null,
       meta: {
-        'theme-color': '#0B1510',
+        'theme-color': '#050D08',
         'color-scheme': 'dark',
         'author': 'Gabriel Bronzatti Moro',
       },

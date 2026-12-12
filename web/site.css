@@ -1,6 +1,7 @@
 /* ---------------------------------------------------------------------------
    Gabriel Moro — personal site
-   Deep forest canvas, sage ink, and a botanical green accent. Self-hosted fonts.
+   Near-black forest canvas, sage ink, and a green accent.
+   Montserrat display/UI + Inter body, self-hosted.
    --------------------------------------------------------------------------- */
 
 @font-face {
@@ -12,46 +13,46 @@
 }
 
 @font-face {
-  font-family: "Montaga";
+  font-family: "Montserrat";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("fonts/montaga-latin.woff2") format("woff2");
+  src: url("fonts/montserrat-latin.woff2") format("woff2");
 }
 
 :root {
   color-scheme: dark;
-  --paper: #0b1510;
-  --paper-tint: #0e1b14;
-  --surface: #13231a;
-  --ink: #e9f3e7;
-  --ink-soft: #c5d4c8;
-  --muted: #98ad9c;
-  --faint: #7d937f;
-  --line: #20382a;
-  --line-strong: #34503d;
-  --accent: #6fca9b;
-  --accent-strong: #9fe3c1;
-  --accent-ink: #06110b;
-  --accent-soft: #173826;
-  --accent-bright: #82d9ad;
-  --accent-glow: rgba(111, 202, 155, 0.18);
-  --accent-line: rgba(111, 202, 155, 0.34);
-  --forest: #14301f;
-  --on-forest: #edf5ec;
-  --on-forest-muted: rgba(237, 245, 236, 0.7);
-  --on-forest-faint: rgba(237, 245, 236, 0.58);
-  --on-forest-line: rgba(237, 245, 236, 0.16);
-  --on-forest-glass: rgba(237, 245, 236, 0.06);
-  --glass: rgba(19, 35, 26, 0.72);
-  --radius: 18px;
-  --radius-sm: 12px;
+  --paper: #050d08;
+  --paper-tint: #07120b;
+  --surface: #0b1a11;
+  --ink: #edf5ee;
+  --ink-soft: #c2d2c6;
+  --muted: #92a898;
+  --faint: #748a7b;
+  --line: #172a1e;
+  --line-strong: #2a4533;
+  --accent: #6cc79a;
+  --accent-strong: #a6e8c8;
+  --accent-ink: #041008;
+  --accent-soft: #0f291a;
+  --accent-bright: #7fd3a5;
+  --accent-glow: rgba(108, 199, 154, 0.16);
+  --accent-line: rgba(108, 199, 154, 0.3);
+  --forest: #0a1d12;
+  --on-forest: #edf5ee;
+  --on-forest-muted: rgba(237, 245, 238, 0.72);
+  --on-forest-faint: rgba(237, 245, 238, 0.56);
+  --on-forest-line: rgba(237, 245, 238, 0.14);
+  --on-forest-glass: rgba(237, 245, 238, 0.05);
+  --glass: rgba(11, 26, 17, 0.78);
+  --radius: 14px;
+  --radius-sm: 10px;
   --container: 880px;
   --gutter: 28px;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-display: "Montaga", Georgia, "Times New Roman", serif;
-  --shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
-  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --font-display: "Montserrat", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.4);
 }
 
 /* Reset ------------------------------------------------------------------- */
@@ -100,8 +101,25 @@ h3,
 h4 {
   margin: 0;
   color: var(--ink);
+  font-family: var(--font-display);
   font-weight: 600;
-  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+}
+
+.kicker,
+.availability,
+.eyebrow,
+.content-meta,
+.currently-label,
+.recognition-label,
+.role-period,
+.role-company,
+.toolkit-group dt,
+.mentoring-step-label,
+.filter-chip,
+.tag,
+.topic {
+  font-family: var(--font-display);
 }
 
 p {
@@ -160,69 +178,46 @@ dd {
 /* Masthead ---------------------------------------------------------------- */
 
 .masthead {
-  position: relative;
-  overflow: hidden;
   border-bottom: 1px solid var(--line);
   background:
-    radial-gradient(760px 360px at 50% 0%, rgba(111, 202, 155, 0.16), transparent 70%),
-    linear-gradient(180deg, #0b1d13 0%, #0e2117 60%, var(--paper) 100%);
-}
-
-.masthead-cover {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.masthead-cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.masthead-cover::after {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(56% 56% at 50% 40%, rgba(8, 18, 13, 0.74), rgba(8, 18, 13, 0.26) 74%, transparent 100%),
-    linear-gradient(
-      180deg,
-      rgba(11, 21, 16, 0.24) 0%,
-      rgba(11, 21, 16, 0.36) 46%,
-      rgba(11, 21, 16, 0.88) 90%,
-      var(--paper) 100%
-    );
-  content: "";
+    radial-gradient(860px 220px at 12% -30%, var(--accent-glow), transparent 70%),
+    linear-gradient(180deg, #07130c 0%, var(--paper) 100%);
 }
 
 .masthead-inner {
-  position: relative;
-  z-index: 1;
-  padding-top: clamp(40px, 6vw, 70px);
-  padding-bottom: clamp(34px, 5vw, 54px);
-  text-align: center;
+  max-width: 1000px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding-top: clamp(18px, 2.4vw, 26px);
+  padding-bottom: clamp(18px, 2.4vw, 26px);
+  text-align: left;
 }
 
-.masthead-mark {
-  display: block;
-  width: auto;
-  height: clamp(192px, 16vw, 248px);
-  margin: 0 auto clamp(16px, 2vw, 24px);
-  border: 3px solid var(--line-strong);
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center;
-  box-shadow: 0 18px 40px rgba(2, 8, 4, 0.6);
+.masthead-brand {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.brand-mark {
+  flex: none;
+  width: clamp(38px, 3.6vw, 46px);
+  height: auto;
+}
+
+.masthead-copy {
+  min-width: 0;
 }
 
 .masthead-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.1rem, 9vw, 4.2rem);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.04;
-  text-wrap: balance;
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 }
 
 .masthead-title a {
@@ -231,31 +226,28 @@ dd {
 }
 
 .masthead-title a:hover {
-  color: #ffffff;
+  color: var(--accent-strong);
 }
 
 .masthead-tagline {
-  max-width: 32ch;
-  margin: 16px auto 0;
+  margin-top: 4px;
   color: var(--on-forest-muted);
-  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-size: 0.8125rem;
   font-weight: 400;
-  letter-spacing: 0.01em;
-  line-height: 1.45;
-  text-wrap: balance;
+  letter-spacing: 0;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
 .masthead-tabs {
-  position: relative;
-  z-index: 1;
-  border-top: 1px solid var(--on-forest-line);
+  min-width: 0;
 }
 
 .masthead-tabs-inner {
   display: flex;
   align-items: center;
   gap: 2px;
-  min-height: 58px;
+  min-height: 44px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -268,13 +260,14 @@ dd {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  min-height: 40px;
-  padding: 10px 14px;
-  border-radius: 10px;
+  min-height: 36px;
+  padding: 8px 9px;
+  border-radius: 8px;
   color: var(--on-forest-muted);
-  font-size: 0.71875rem;
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.075em;
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
@@ -287,13 +280,22 @@ dd {
 }
 
 .tab--active {
-  background: var(--on-forest-glass);
-  color: var(--on-forest);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
 }
 
 .tab--lang {
-  margin-left: auto;
+  margin-left: 8px;
+  padding-left: 14px;
+  border-left: 1px solid var(--on-forest-line);
+  border-radius: 0;
   color: var(--on-forest-faint);
+}
+
+.tab--lang:hover {
+  background: transparent;
+  color: var(--on-forest);
 }
 
 .lang-switch {
@@ -301,6 +303,7 @@ dd {
   border: 1px solid transparent;
   border-radius: 6px;
   color: var(--muted);
+  font-family: var(--font-display);
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -324,11 +327,11 @@ dd {
   height: 50px;
   padding: 0 24px;
   border: 1px solid transparent;
-  border-radius: 10px;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.005em;
+  letter-spacing: 0.01em;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -338,8 +341,8 @@ dd {
 .btn--small {
   height: 40px;
   padding: 0 16px;
-  border-radius: 8px;
-  font-size: 0.8125rem;
+  border-radius: 7px;
+  font-size: 0.75rem;
 }
 
 .btn--primary {
@@ -393,8 +396,10 @@ dd {
   padding-bottom: 1px;
   border-bottom: 1px solid var(--accent-line);
   color: var(--accent);
-  font-size: 0.84375rem;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
   font-weight: 600;
+  letter-spacing: 0.005em;
   text-decoration: none;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
@@ -496,10 +501,10 @@ dd {
 .stat dt {
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: 1.875rem;
-  font-weight: 400;
-  letter-spacing: -0.008em;
-  line-height: 1;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
 }
 
 .stat dd {
@@ -548,9 +553,10 @@ dd {
 .page-card-label {
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: 1.45rem;
-  letter-spacing: -0.008em;
-  line-height: 1.15;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .page-card-icon {
@@ -661,10 +667,10 @@ dd {
 h2 {
   max-width: 21ch;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.6vw, 2.9rem);
-  font-weight: 400;
-  letter-spacing: -0.012em;
-  line-height: 1.12;
+  font-size: clamp(1.85rem, 3.3vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
@@ -807,10 +813,10 @@ h2 {
 .about-topic-title {
   margin-bottom: 12px;
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 400;
-  letter-spacing: -0.005em;
-  line-height: 1.2;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
 }
 
 .about-topic p + p {
@@ -838,10 +844,10 @@ h2 {
 .topics-block h3 {
   margin-bottom: 22px;
   font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 400;
-  letter-spacing: -0.008em;
-  line-height: 1.15;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
 
 .visually-hidden {
@@ -938,10 +944,10 @@ h2 {
   margin-bottom: 14px;
   color: var(--ink-soft);
   font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 400;
-  letter-spacing: 0.005em;
-  line-height: 1.2;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
 }
 
 .content-carousel {
@@ -1042,9 +1048,11 @@ h2 {
 
 .content-title {
   color: var(--ink);
-  font-size: 1.125rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
   font-weight: 600;
-  line-height: 1.4;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
   transition: color 0.2s ease;
 }
 
@@ -1091,7 +1099,7 @@ h2 {
 }
 
 .video-grid .content-title {
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 
 .video-title-link {
@@ -1141,10 +1149,10 @@ h2 {
 
 .channel-card h3 {
   font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 400;
-  letter-spacing: -0.008em;
-  line-height: 1.15;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
 
 .channel-description {
@@ -1219,6 +1227,7 @@ h2 {
   display: block;
   margin-top: 56px;
   padding: 36px clamp(24px, 5vw, 48px);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--forest);
 }
@@ -1226,10 +1235,10 @@ h2 {
 .cta-title {
   color: var(--on-forest);
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 3vw, 2.3rem);
-  font-weight: 400;
-  letter-spacing: -0.012em;
-  line-height: 1.12;
+  font-size: clamp(1.55rem, 2.7vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .cta-text {
@@ -1282,9 +1291,9 @@ h2 {
 
 .role h3 {
   margin-bottom: 16px;
-  font-size: 1.1875rem;
+  font-size: 1.1rem;
   font-weight: 600;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.015em;
 }
 
 .role .bullet-list {
@@ -1349,10 +1358,10 @@ h2 {
 
 .work-card h3 {
   font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 400;
-  letter-spacing: -0.008em;
-  line-height: 1.15;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
 
 .work-description {
@@ -1415,10 +1424,10 @@ h2 {
 .mentoring-block h3 {
   margin-bottom: 22px;
   font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 400;
-  letter-spacing: -0.008em;
-  line-height: 1.15;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
 
 .mentoring-steps {
@@ -1441,9 +1450,9 @@ h2 {
 .mentoring-step h4 {
   margin-bottom: 6px;
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 400;
-  letter-spacing: -0.008em;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .mentoring-step p:last-child {
@@ -1457,6 +1466,7 @@ h2 {
 
 .site-footer {
   padding: 88px 0 32px;
+  border-top: 1px solid var(--line);
   background: var(--forest);
   color: var(--on-forest-muted);
 }
@@ -1475,10 +1485,10 @@ h2 {
   margin-top: 18px;
   color: var(--on-forest);
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.2vw, 3.15rem);
-  font-weight: 400;
-  letter-spacing: -0.012em;
-  line-height: 1.1;
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
 }
 
 .footer-text {
@@ -1565,6 +1575,19 @@ h2 {
 
 /* Responsive -------------------------------------------------------------- */
 
+@media (max-width: 1000px) {
+  .masthead-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .masthead-tabs {
+    border-top: 1px solid var(--on-forest-line);
+    padding-top: 10px;
+  }
+}
+
 @media (max-width: 900px) {
   .about-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1592,11 +1615,6 @@ h2 {
     margin-bottom: 38px;
   }
 
-  .masthead-tabs-inner {
-    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 24px), transparent 100%);
-    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 24px), transparent 100%);
-  }
-
   .content-thumb {
     height: clamp(180px, 46vw, 240px);
   }
@@ -1617,17 +1635,38 @@ h2 {
   }
 
   .masthead-inner {
-    padding-top: 60px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .brand-mark {
+    width: 36px;
+  }
+
+  .masthead-title {
+    font-size: 1.15rem;
   }
 
   .masthead-tagline {
-    font-size: 1rem;
+    font-size: 0.75rem;
   }
 
   .tab {
-    padding: 10px;
-    font-size: 0.6875rem;
-    letter-spacing: 0.07em;
+    padding: 8px 6px;
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
+  }
+
+  .masthead-tabs-inner {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    row-gap: 2px;
+  }
+
+  .tab--lang {
+    margin-left: 0;
+    padding-left: 8px;
+    border-left: 0;
   }
 
   .hero-actions {
