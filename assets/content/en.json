@@ -52,9 +52,9 @@
       "id": "work",
       "path": "open-source",
       "navLabel": "Open Source",
-      "summary": "Libraries I created and keep open for the community.",
+      "summary": "Libraries, frameworks and tools I maintain for the community.",
       "title": "Open Source — Gabriel Moro",
-      "description": "Open source projects born from real problems: Popcorn Guineapig, JujubaSVG, EagleEye and MovieDB-App."
+      "description": "Open source projects born from real problems: Popcorn Guineapig, JujubaSVG, EagleEye, MovieDB-App, CraftD and agent-skills."
     },
     {
       "id": "experience",
@@ -331,6 +331,29 @@
           "Dev Library"
         ],
         "url": "https://github.com/gabrielbmoro/MovieDB-App",
+        "linkLabel": "View on GitHub"
+      },
+      {
+        "name": "CraftD",
+        "description": "A Server-Driven UI framework for Android, iOS, Flutter and Kotlin Multiplatform — define screens remotely and render them natively.",
+        "tags": [
+          "Kotlin",
+          "Swift",
+          "Flutter",
+          "Server-Driven UI"
+        ],
+        "url": "https://github.com/CodandoTV/CraftD",
+        "linkLabel": "View on GitHub"
+      },
+      {
+        "name": "agent-skills",
+        "description": "Agent skills that turn an issue into a plan and local commits, open fixed-shape pull requests and review PRs from a local clone.",
+        "tags": [
+          "AI Agents",
+          "Shell",
+          "GitHub"
+        ],
+        "url": "https://github.com/CodandoTV/agent-skills",
         "linkLabel": "View on GitHub"
       }
     ]
