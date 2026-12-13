@@ -202,6 +202,20 @@ Investimento e formato são combinados na conversa inicial, de acordo com o seu 
 
 - Selecionada como [Google Dev Library repository](https://devlibrary.withgoogle.com/products/android/repos/gabrielbmoro-MovieDB-Android)
 
+### CraftD
+
+[![CraftD - Pub Version](https://img.shields.io/pub/v/craftd_widget?style=flat)](https://pub.dev/packages/craftd_widget)
+
+- Framework para implementar Server-Driven UI de forma rápida e simples em Android, iOS, Flutter e Kotlin Multiplatform [aqui](https://github.com/CodandoTV/CraftD).
+
+- Mantenedor & contribuidor.
+
+### agent-skills
+
+- Conjunto de skills de agente human-in-the-loop que transformam uma issue em trabalho planejado e commitado localmente, abrem pull requests com descrição padronizada e revisam pull requests do GitHub a partir de um clone local [aqui](https://github.com/CodandoTV/agent-skills).
+
+- Criador original & principal mantenedor.
+
 ## Comunidade e conteúdo
 
 ### Palestras
