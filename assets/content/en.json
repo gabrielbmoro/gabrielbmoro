@@ -63,14 +63,6 @@
       "summary": "Teams and products where I learned what I share today.",
       "title": "Experience — Gabriel Moro",
       "description": "Almost a decade of mobile in production: Kobe, Ambush, TELUS Digital and Socialive."
-    },
-    {
-      "id": "mentoring",
-      "path": "mentoring",
-      "navLabel": "Mentoring",
-      "summary": "1:1 guidance for developers who want to grow faster.",
-      "title": "1:1 Mentoring — Gabriel Moro",
-      "description": "One-on-one mentoring for mobile developers: career, Android and Kotlin Multiplatform, architecture, international interviews and AI in the workflow. The first call is free."
     }
   ],
   "hero": {
@@ -156,7 +148,7 @@
       }
     ],
     "contactLabel": "Contact",
-    "contactText": "Want to trade ideas about mobile or maybe book a mentoring session with me? Reach me by email or LinkedIn — I answer personally."
+    "contactText": "Want to trade ideas about mobile, architecture, or open source? Reach me by email or LinkedIn — I answer personally."
   },
   "content": {
     "eyebrow": "Content",
@@ -435,7 +427,7 @@
   },
   "footer": {
     "heading": "Let’s trade notes.",
-    "text": "Got a question, want a mentoring session or have a content idea? Write to me — I answer personally.",
+    "text": "Got a question or a content idea? Write to me — I answer personally.",
     "cta": "Send an email",
     "availability": "Sharing what I learn with the community",
     "copyright": "© 2026 Gabriel Bronzatti Moro",
