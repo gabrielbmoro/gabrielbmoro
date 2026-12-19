@@ -63,14 +63,6 @@
       "summary": "Times e produtos onde aprendi o que compartilho hoje.",
       "title": "Experiência — Gabriel B. Moro",
       "description": "Quase uma década de mobile em produção: Kobe, Ambush, TELUS Digital e Socialive."
-    },
-    {
-      "id": "mentoring",
-      "path": "mentoria",
-      "navLabel": "Mentoria",
-      "summary": "Acompanhamento 1:1 para devs que querem evoluir mais rápido.",
-      "title": "Mentoria 1:1 — Gabriel B. Moro",
-      "description": "Mentoria individual para desenvolvedores mobile: carreira, Android e Kotlin Multiplatform, arquitetura, entrevistas internacionais e IA no dia a dia. A primeira conversa é gratuita."
     }
   ],
   "hero": {
@@ -156,7 +148,7 @@
       }
     ],
     "contactLabel": "Contato",
-    "contactText": "Quer trocar uma ideia sobre mobile ou, quem sabe, fazer uma mentoria comigo? Me chama no e-mail ou no LinkedIn — respondo pessoalmente."
+    "contactText": "Quer trocar uma ideia sobre mobile, arquitetura ou open source? Me chama no e-mail ou no LinkedIn — respondo pessoalmente."
   },
   "content": {
     "eyebrow": "Conteúdo",
@@ -435,7 +427,7 @@
   },
   "footer": {
     "heading": "Vamos trocar uma ideia.",
-    "text": "Tem uma dúvida, quer fazer uma mentoria ou tem uma sugestão de conteúdo? Me escreve — respondo pessoalmente.",
+    "text": "Tem uma dúvida ou uma sugestão de conteúdo? Me escreve — respondo pessoalmente.",
     "cta": "Enviar um e-mail",
     "availability": "Compartilhando o que aprendo com a comunidade",
     "copyright": "© 2026 Gabriel Bronzatti Moro",
